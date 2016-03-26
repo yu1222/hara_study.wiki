@@ -25,14 +25,14 @@
 		<ul>
 			<li>최초 요청한 HTML 문서에 삽입된 모든 리소스의 다운로드가 완료된 시점에 Load 이벤트를 날린다</li>
 			<li>이 이벤트의 핸들러가 처리되는 구간으로, 역시 선이 아닌 막대 형태로 그려진다.</li>
-			<li>많은 웹사이트가 load 이벤트 핸들러를 중요하게 활용하기 때문에 구간이 길어질 수 있다 (<a href="http://www.webpagetest.org/result/140918_ZG_84ce32a4c8459e28eca57449fc7226d1/1/details/">▶거의 선으로 나타나는 포토앨범 모바일웹</a> vs <a href="http://www.webpagetest.org/result/140917_JF_RVG/1/details/">▶영역이 엄청 넓은 블로그 모바일웹</a>)</li>
+			<li>많은 웹사이트가 load 이벤트 핸들러를 중요하게 활용하기 때문에 구간이 길어질 수 있다 </li>
 		</ul>
 		</li>
 		<li><strong>Document Complete</strong>
 		<ul>
 			<li>onload 핸들러 처리가 완료되고 실질적으로 브라우저가 로드 이벤트를 날리는 시점.</li>
 			<li>부가적인 컨텐트의 다운로드를 지연시켰다가 이 이벤트를 탐지해 트리거하는 경우, 이 선 뒤로 다수의 요청건이 일제히 발생하는 걸 볼 수 있다.</li>
-			<li>이런 작업을 별도로 하지 않았다면 DocumentComplete와 FullyLoaded가 거의 비슷하다 (<a href="http://www.webpagetest.org/result/140917_G3_S5K/1/details/">▶스타캐스트</a>)<br />
+			<li>이런 작업을 별도로 하지 않았다면 DocumentComplete와 FullyLoaded가 거의 비슷하다 <br />
 이 경우에도 DocumentComplete 이후 요청건이 발생하는데 이것은 브라우저의 자체 성능최적화에 의한 지연 <br />
 (바로가기 아이콘 이미지 등은 head 태그 안에 존재하지만 모던 브라우저들은 DocumentComplete 이후에 다운로드한다) </li>
 		</ul>
@@ -54,10 +54,10 @@ body 전체를 다시 다운로드하는 것보다는 낫지만 캐시 수명정
 	<li>다이어그램의 전체적인 형태 (기울기)
 	<ul>
 		<li>요청의 시작점을 이은 선이 수직선에 가까울수록 좋다 (브라우저가 병렬처리하는 양이 많다는 뜻)</li>
-		<li><a href="http://www.webpagetest.org/result/140918_ZG_84ce32a4c8459e28eca57449fc7226d1/1/details/">▶수직선에 가까운 '전체사진'</a> vs <a href="http://www.webpagetest.org/result/140918_8M_41e2a99ef240da56a845797c13af87f4/1/details/">▶수평선이 나타나는 '사진검색'</a></li>
+		
 		<li>딴 건 몰라도 핵심 리소스들(critical path)만큼은 수직선이 되도록 만들어야 한다</li>
-		<li>다이어그램 이미지가 기본값인 width=930px로 생성되므로 시간축에 유의할 것 (<a href="http://www.webpagetest.org/result/140917_JF_RVG/1/details/">▶블로그 모바일웹 (FullyLoaded 2.322s)</a> vs <a href="http://www.webpagetest.org/result/140918_YZ_5481a3a9ed9fd2e07281fc79ff8beb8b/1/details/">▶포토앨범 PC웹 (FullyLoaded 9.965s)</a>)</li>
-		<li>실제로 테스트를 2건 이상 비교하고 싶을 때, WPT 비교도구를 사용하면 시간축을 맞춰준다 <a href="http://www.webpagetest.org/video/compare.php?tests=140917_JF_RVG,140918_YZ_5481a3a9ed9fd2e07281fc79ff8beb8b">▶비교</a></li>
+		<li>다이어그램 이미지가 기본값인 width=930px로 생성되므로 시간축에 유의할 것 </li>
+		<li>실제로 테스트를 2건 이상 비교하고 싶을 때, WPT 비교도구를 사용하면 시간축을 맞춰준다 "http://www.webpagetest.org/video/compare.php?tests=140917_JF_RVG,140918_YZ_5481a3a9ed9fd2e07281fc79ff8beb8b"</li>
 	</ul>
 	</li>
 	<li>Capture Dev Tools Timeline
