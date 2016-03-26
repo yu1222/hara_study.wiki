@@ -193,9 +193,7 @@ body 전체를 다시 다운로드하는 것보다는 낫지만 캐시 수명정
 	<ul>
 		<li>더 상세한 설정은 해당 페이지의 'Advanced customization options...' 참고</li>
 		<li>시간축을 맞춘 상태로 Waterfall View 이미지도 포개줌</li>
-		<li><a href="http://www.webpagetest.org/video/compare.php?tests=140918_ZG_84ce32a4c8459e28eca57449fc7226d1,140918_9X_facac83bfd8925b6d51b5900b13836e2">'전체사진' First View 비교</a></li>
-		<li><a href="http://www.webpagetest.org/video/compare.php?tests=140918_ZG_84ce32a4c8459e28eca57449fc7226d1-c:1,140918_9X_facac83bfd8925b6d51b5900b13836e2-c:1">'전체사진' Repeat View 비교</a></li>
-		<li><a href="http://www.webpagetest.org/video/compare.php?tests=140918_9X_facac83bfd8925b6d51b5900b13836e2,140918_XA_08139731ad87b6c4a4e4363782289a0f">'전체사진'과 '내 폴더' 비교</a></li>
+		
 	</ul>
 	</li>
 </ul>
