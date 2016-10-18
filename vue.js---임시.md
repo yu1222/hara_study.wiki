@@ -234,3 +234,18 @@ Vue 컴포넌트가 [Web Components Spec](http://www.w3.org/wiki/WebComponents/)
 ## Ready for More?
 
 간단하게 Vue.js 코어의 가장 기본적인 기능을 소개했다 - 가이드의 나머지 부분은 세부 사항과 다양한 고급 기능을 포함하니, 다 읽어보자.
+
+---
+
+##Todo 앱 예제
+
+[예제](//jsfiddle.net/yyx990803/4dr2fLb7/embedded/)
+
+## 각종 흥미로운 링크
+
+* https://medium.com/the-vue-point/vue-2-0-is-here-ef1f26acf4b8#.qrd9sqmj5 
+    - 2.0으로 업데이트 되면서 성능이 좋아졌다더라
+* https://medium.com/@sachagreif/the-state-of-javascript-front-end-frameworks-1a2d8a61510#.mr2sxbc5d 
+    - 3000명한테 조사했는데, 의외로 아는 사람도 많고 만족도도 높다더라
+* http://anyonecanlearntocode.com/blog_posts/why-vue-not-react-is-the-new-jquery?utm_source=javascriptweekly&utm_medium=email 
+    - vue.js 가 새로운 jQuery처럼 될지도? 쉬워서
