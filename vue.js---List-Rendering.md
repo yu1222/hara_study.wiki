@@ -273,6 +273,8 @@ You can open the console and play with the previous examples' `items` array by c
 
 Mutation methods, as the name suggests, mutate the original array they are called on. In comparison, there are also non-mutating methods, e.g. `filter()`, `concat()` and `slice()`, which do not mutate the original Array but **always return a new array**. When working with non-mutating methods, you can just replace the old array with the new one:
 
+변경 메소드는 그 이름에서 유추할 수 있듯이, 호출된 원본 배열을 변경한다. 반면에, 변경하지 않는 메소드도 있다. 예를 들면, `filter()`, `concat()`, `slice()`이다. 원본 배열을 변경하지는 않지만 **항상 새로운 배열을 반환한다**. 변경하지 않는 메소드와 함께 동작할 때, 단지 이전 배열을 새로운 배열로 대체할 수 있다.
+
 ``` js
 example1.items = example1.items.filter(function (item) {
   return item.message.match(/Foo/)
@@ -281,14 +283,23 @@ example1.items = example1.items.filter(function (item) {
 
 You might think this will cause Vue to throw away the existing DOM and re-render the entire list - luckily, that is not the case. Vue implements some smart heuristics to maximize DOM element reuse, so replacing an array with another array containing overlapping objects is a very efficient operation.
 
+Vue가 존재하는 DOM을 버리고 전체 리스트를 다시 그리기 때문이라고 생각할 수 있지만 - 다행히, 그건 아니다. Vue는 DOM 엘리먼트를 최대한 재사용하도록 스마트 휴리스틱하게 동작한다. 그래서 배열을 중복 객체를 포함한 다른 배열로 대체하는 것은 매우 효율적인 작업이다.
+
 ### Caveats
 
 Due to limitations in JavaScript, Vue **cannot** detect the following changes to an array:
 
+자바스크립트의 한계 때문에, Vue는 배열의 다음과 같은 변화를 **탐지할 수 없다**.
+
 1. When you directly set an item with the index, e.g. `vm.items[indexOfItem] = newValue`
 2. When you modify the length of the array, e.g. `vm.items.length = newLength`
 
+1. 인덱스를 가지고 아이템에 곧바로 값을 설정할 때. 예를 들면, `vm.items[indexOfItem] = newValue`
+2. 배열의 길이를 수정할 때. 예를 들면, `vm.items.length = newLength`
+
 To overcome caveat 1, both of the following will accomplish the same as `vm.items[indexOfItem] = newValue`, but will also trigger state updates in the reactivity system:
+
+경고 1을 극복하기 위한 다음 두가지는 모두 `vm.items[indexOfItem] = newValue` 와 같은 작업을 하지만 리액티비티 시스템에서 상태 업데이트를 트리거한다. 
 
 ``` js
 // Vue.set
@@ -301,6 +312,8 @@ example1.items.splice(indexOfItem, 1, newValue)
 
 To deal with caveat 2, you can also use `splice`:
 
+경고 2를 처리하기 위해, `splice`를 사용할 수 있다.
+
 ``` js
 example1.items.splice(newLength)
 ```
@@ -309,7 +322,11 @@ example1.items.splice(newLength)
 
 Sometimes we want to display a filtered or sorted version of an array without actually mutating or resetting the original data. In this case, you can create a computed property that returns the filtered or sorted array.
 
+가끔 변경이나 원본 데이터를 리셋하지 않고 배열을 필터링하거나 정렬한 버전을 보여주길 원한다. 이 경우, 필터링이나 정렬된 배열을 반환하는 계산된 프로퍼티를 생성할 수 있다.
+
 For example:
+
+다음 예제를 보자.
 
 ``` html
 <li v-for="n in evenNumbers">{{ n }}</li>
@@ -329,6 +346,8 @@ computed: {
 ```
 
 Alternatively, you can also just use a method where computed properties are not feasible (e.g. inside nested `v-for` loops):
+
+계산된 프로퍼티가 가능하지 않은 곳에는 메소드를 대신 사용할 수도 있다. (예를 들면, 중첩 `v-for` 루프 안)
 
 ``` html
 <li v-for="n in even(numbers)">{{ n }}</li>
