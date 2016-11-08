@@ -57,6 +57,8 @@ const app = new Vue({
 
 `<router-link>`는 타겟이 라우터와 매치될 때, 자동적으로 `.router-link-active` 클래스를 가진다는 걸 주의하자. 이것에 대해 좀 더 알기 원하면 [API 레퍼런스](http://router.vuejs.org/en/api/router-link.html)를 보면 된다.
 
+---
+
 # Dynamic Route Matching
 
 굉장히 자주 같은 컴포넌트에 지정된 패턴으로 라우팅을 매핑시킬 필요가 있을 것이다. 예들 들면, 다른 유저 ID 지만 모든 유저들을 위해 렌더링되어야 하는 `User` 컴포넌트를 가질 지도 모른다. `vue-router` 에서는 매핑되는 경로의 동적인 세그먼트를 이용할 수 있다.
@@ -119,6 +121,8 @@ const User = {
 ### Matching Priority
 
 가끔 같은 URL이 여러개의 라우트와 매칭될 지도 모른다. 이런 경우에 매칭 우선순위는 라우트 정의의 순서(더 먼저 정의된 라우트가 더 높은 우선순위를 가진다)에 의해 결정된다.
+
+---
 
 # Nested Routes
 
@@ -220,6 +224,8 @@ const router = new VueRouter({
 
 이 예제의 돌아가는 데모는 [여기](http://jsfiddle.net/yyx990803/L7hscd8h/)에서 볼 수 있다.
 
+---
+
 # Programmatic Navigation
 
 선언적인 탐색을 위한 앵커 태그를 생성하기 위해서 `<router-link>`를 사용하는 것 외에도, 라우터 인스턴스 메소드를 이용하여 프로그래밍적으로 할 수 있다.
@@ -288,6 +294,8 @@ router.go(100)
 
 vue-router 네비게이션 메소드(`push`, `replace`, `go`)는 모든 라우터 모드(`history`, `hash`, `abstract`)에서 지속적으로 동작한다는 것은 언급할 가치가 있다.
 
+---
+
 # Named Routes
 
 라우트에 연결하거나 네비게이션 동작 시에 특히, 이름으로 라우트를 식별하는 것은 더 편리하다. 라우터 인스턴스를 생성할 때에 `routes` 옵션에서 이름을 줄 수 있다.
@@ -320,6 +328,8 @@ router.push({ name: 'user', params: { userId: 123 }})
 
 전체 예제는 [여기](https://github.com/vuejs/vue-router/blob/dev/examples/named-routes/app.js)에 있다.
 
+---
+
 # Named Views
 
 가끔 중첩된 뷰 대신에 여러개의 뷰를 동시에 보여줄 필요가 있을 수 있다. 예를 들면, `sidebar`뷰와 `main`뷰를 가지는 레이아웃을 생성하는 것처럼.. 이것이 이름붙여진 뷰를 만든 이유이다. 뷰에서 하나의 outlet을 가지는 것 대신에, 여러개이면서 각각 이름을 가지는 뷰를 가질 수도 있다. 이름이 없는 `router-view`은 `default`를 이름으로 가질 것이다.
@@ -348,6 +358,8 @@ const router = new VueRouter({
 ```
 
 돌아가는 예제는 [여기](https://jsfiddle.net/posva/6du90epg/)에서 볼 수 있다.
+
+---
 
 # Redirect and Alias
 
@@ -408,6 +420,8 @@ const router = new VueRouter({
 별명은 설정의 중첩된 구조로 제한되는 것 대신에, 임의의 URL에 UI 구조를 매핑할 수 있는 자유를 제공한다.
 
 발전된 사용법을 위한 [예제](https://github.com/vuejs/vue-router/blob/dev/examples/route-alias/app.js)를 볼 수 있다.
+
+---
 
 # HTML5 History Mode
 
