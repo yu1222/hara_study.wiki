@@ -1,6 +1,6 @@
 # Essentials
 
-# Getting Started
+# [Getting Started](http://router.vuejs.org/en/essentials/getting-started.html)
 
 > 이 가이드의 샘플 코드는 [ES2015](https://github.com/lukehoban/es6features)를 이용하고 있다.
 
@@ -59,7 +59,7 @@ const app = new Vue({
 
 ---
 
-# Dynamic Route Matching
+# [Dynamic Route Matching](http://router.vuejs.org/en/essentials/dynamic-matching.html)
 
 굉장히 자주 같은 컴포넌트에 지정된 패턴으로 라우팅을 매핑시킬 필요가 있을 것이다. 예들 들면, 다른 유저 ID 지만 모든 유저들을 위해 렌더링되어야 하는 `User` 컴포넌트를 가질 지도 모른다. `vue-router` 에서는 매핑되는 경로의 동적인 세그먼트를 이용할 수 있다.
 
@@ -124,7 +124,7 @@ const User = {
 
 ---
 
-# Nested Routes
+# [Nested Routes](http://router.vuejs.org/en/essentials/nested-routes.html)
 
 실제 앱 UI는 일반적으로 깊은 레벨로 중첩된 컴포넌트로 구성되어진다. URL의 세그먼트가 중첩된 컴포넌트의 어떤 구조와 부합하는 것 또한 매우 일반적이다. 다음 예제를 보자.
 
@@ -226,7 +226,7 @@ const router = new VueRouter({
 
 ---
 
-# Programmatic Navigation
+# [Programmatic Navigation](http://router.vuejs.org/en/essentials/navigation.html)
 
 선언적인 탐색을 위한 앵커 태그를 생성하기 위해서 `<router-link>`를 사용하는 것 외에도, 라우터 인스턴스 메소드를 이용하여 프로그래밍적으로 할 수 있다.
 
@@ -296,7 +296,7 @@ vue-router 네비게이션 메소드(`push`, `replace`, `go`)는 모든 라우�
 
 ---
 
-# Named Routes
+# [Named Routes](http://router.vuejs.org/en/essentials/named-routes.html)
 
 라우트에 연결하거나 네비게이션 동작 시에 특히, 이름으로 라우트를 식별하는 것은 더 편리하다. 라우터 인스턴스를 생성할 때에 `routes` 옵션에서 이름을 줄 수 있다.
 
@@ -330,7 +330,7 @@ router.push({ name: 'user', params: { userId: 123 }})
 
 ---
 
-# Named Views
+# [Named Views](http://router.vuejs.org/en/essentials/named-views.html)
 
 가끔 중첩된 뷰 대신에 여러개의 뷰를 동시에 보여줄 필요가 있을 수 있다. 예를 들면, `sidebar`뷰와 `main`뷰를 가지는 레이아웃을 생성하는 것처럼.. 이것이 이름붙여진 뷰를 만든 이유이다. 뷰에서 하나의 outlet을 가지는 것 대신에, 여러개이면서 각각 이름을 가지는 뷰를 가질 수도 있다. 이름이 없는 `router-view`은 `default`를 이름으로 가질 것이다.
 
@@ -361,7 +361,7 @@ const router = new VueRouter({
 
 ---
 
-# Redirect and Alias
+# [Redirect and Alias](http://router.vuejs.org/en/essentials/redirect-and-alias.html)
 
 ### Redirect
 
@@ -423,7 +423,7 @@ const router = new VueRouter({
 
 ---
 
-# HTML5 History Mode
+# [HTML5 History Mode](http://router.vuejs.org/en/essentials/history-mode.html)
 
 `vue-router`를 위한 기본 모드는 _해쉬 모드(hash mode)_ 이다. 이것은 전체 URL을 모방하기 위해 URL 해쉬를 사용하며, 그래서 URL이 바뀔 때 페이지가 리로드되지 않을 것이다.
 
