@@ -28,7 +28,7 @@
 멀티 선택 여부 | 가능 | 가능 | 가능 |
 Vue 지원 여부 | 1 & 2.x 지원 | 지원 안함 | 2.x 지원 |
 날짜 관련(moment 여부) | moment ^2.11.1 | 사용안함 | Moment (^2.14.1) |
-다국어 지원 여부 |  |  | moment 이용해서 가능 ([i18n](http://momentjs.com/docs/#/i18n/)) |
+다국어 지원 여부 | moment를 사용하지만 별도 문서는 없음 | l10n 별도 다국어 처리 지원 | moment 이용해서 가능 ([i18n](http://momentjs.com/docs/#/i18n/)) |
 레이어/인라인 모드 지원 여부 | 레이어만 지원 | input 아래에 별도 엘리먼트로 띄움(top/left 알아서 지정) | `vk-datepicker`는 인라인 / `vk-datepicker-drop`은 별도 엘리먼트로 지정됨 |
 날짜 disabled 여부 | 요일이나, 가능한 기간을 지정 가능 | 가능한 기간 선택하거나, 원하는 조건을 리턴하도록 함수로도 가능 | 안되는 날짜 지정하거나, min/max를 지정 가능 |
 커스터마이징 가능한가 |  |  |  |
