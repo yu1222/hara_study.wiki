@@ -87,5 +87,99 @@ split() (note the space at the beginning of ' b,c'):
 - [Section “Manually Implementing Lookbehind” in “Speaking JavaScript”](http://speakingjs.com/es5/ch19.html#regexp-look-behind)
 
 
+---
+
+## s (dotAll) flag for regular expression
+
+- Mathias Bynens 가 제안한 것
+
+### 살펴보기
+
+- 현재, 정규 표현식에서의 온점(.)은 라인을 끝내는 문자는 매치되지 않음
+```
+> /^.$/.test('\n')
+false
+```
+- 이 스펙은 정규 표현식 /s 플래그를 변경하는 것임. 아래처럼
+```
+> /^.$/s.test('\n')
+true
+```
+
+### Limitations of the dot (.) in regular expressions
+
+- 한계 2가지
+  - 첫째, 이모지 같은 non-BMP 문자가 제대로 매치되지 않음
+  ```
+  > /^.$/.test('😀')
+  false
+  ```
+  이건 u (unicode) 플래그로 고쳐질 수 있음
+  ```
+  > /^.$/u.test('😀')
+  true
+  ```
+  - 두번째, 온점은 라인을 끝내는 문자와 매치되지 않음
+  ```
+  > /^.$/.test('\n')
+  false
+  ```
+  - 현재로썬 [^] (문자가 아닌 걸 제외한 모든 문자)나 [\s\S] 같은 걸로 우회하는 게 유일하게 고칠 수 있는 방법이다.
+  ```
+  > /^[^]$/.test('\n')
+  true
+  > /^[\s\S]$/.test('\n')
+  true
+  ```
+
+### Line terminators recognized by ECMAScript
+
+- ECMAScript 의 줄 끝내는 문자에 관련된 부분은..
+  - /s 플래그가 없는 모든 정규 표현식에서의 온점
+  - /m 플래그를 사용한 경우, ^
+
+-  ECMAScript 에서의 line terminators 들
+  - U+000A LINE FEED (LF) (\n)
+  - U+000D CARRIAGE RETURN (CR) (\r)
+  - U+2028 LINE SEPARATOR
+  - U+2029 PARAGRAPH SEPARATOR
+
+- 라인 끝내는 문자로 여겨 지지 않는 몇몇 뉴라인스러운 문자도 있음.
+  - U+000B VERTICAL TAB (\v)
+  - U+000C FORM FEED (\f)
+  - U+0085 NEXT LINE
+
+- a 플래그 없이 아래 3문자열은 .에 매치될 것
+```
+> /^...$/.test('\v\f\u{0085}')
+true
+```
+
+### The proposal
+
+- 이 제안은 정규 표현식 플래그 /s (singleline)를 도입하여 .이 라인 끝내는 문자랑 매치되게 함
+```
+> /^.$/s.test('\n')
+true
+```
+- /s 의 긴 이름은 dotAll
+```
+> /./s.dotAll
+true
+> /./s.flags
+'s'
+> new RegExp('.', 's').dotAll
+true
+> /./.dotAll
+false
+```
+
+- dotAll vs. multiline
+  - dotAll 은 . 에만 영향을 줌
+  - multiline 은 ^ 과 $ 에만 영향을 줌
 
 
+### FAQ
+
+- 왜 플래그 이름이 /s 요?
+  - 플래그가 하는 일에 대한 설명은 dotAll 임. 그래서 /a, /d 가 더 나은 이름이였을 것.. 하지만 다른 언어들에서 /s를 이미 쓰고 있음 (Perl, 파이썬, 자바, C# ...)
