@@ -2,13 +2,14 @@
 
 - [“RegExp Lookbehind Assertions”](https://github.com/tc39/proposal-regexp-lookbehind) 제안
 - Gorkem Yakin, Nozomu Katō, Daniel Ehrenberg 들이 제안한 것
-- 탐색 검증(lookaround assertion) 은 현재 위치의 주변이 어떤 모습이어야 하는지 지정하는 정규식 내부 구조인데, 다른 효과는 없었음. 그래서 이걸 zero-width assertion 이라고 부르기도 함
-- 현재 자바스크립트가 제공하는 탐색검증은 사전 검증인데, 현재 위치 이후에 오는 것이 일치하는 지 검증하는 것
-- 이 챕터에서는 현재 위치보다 선행되는 것과 매치되는 지 검증하는 사후 검증(lookbehind assertion) 제안을 설명함
+- 탐색 검증(lookaround assertion) 은 현재 위치의 주변이 어떤 모습이어야 하는지 지정하는 정규식 내부 구조
+- zero-width assertion 인데, 검증부는 캡쳐되지 않기 때문에 폭이 없다는 뜻
+- 현재 자바스크립트가 제공하는 탐색검증은 Lookahead assertions
+- 이 챕터에서는 현재 위치보다 선행되는 것과 매치되는 지 검증하는 lookbehind assertion 제안을 설명함
 
 ### Lookahead assertions
 
-- 정규표현식 내 Lookahead assertion 의 의미는 다음에 오는 것이 일치해야만 하며, 다른 일은 발생하지 않는다. 그것은, 아무것도 캡쳐되지 않으며 검증은 일치된 전체 문자열에 기여하지 않는 것임
+- 정규표현식 내 Lookahead assertion 의 의미는 검증식이 앞에 나온 패턴을 꾸밉니다. 다시 말해 말로 풀이하면 "바로 뒤에 ...가 있어야 함(또는 없어야 함)"이라는 의미
 
 - 예제를 봅시다.
 ```
@@ -38,6 +39,7 @@ true
 ### Lookbehind assertions
 
 - lookahead assertions 랑 비슷하게 동작하지만, 반대 방향으로 동작함
+- 즉, 검증식이 뒤에 나온 패턴을 꾸며 "바로 앞에 ...가 있어야 함(또는 없어야 함)"이라는 의미
 
 #### Positive lookbehind assertions
 
@@ -149,7 +151,7 @@ true
   - U+000C FORM FEED (\f)
   - U+0085 NEXT LINE
 
-- a 플래그 없이 아래 3문자열은 .에 매치될 것
+- 플래그 없이 아래 3문자열은 .에 매치될 것
 ```
 > /^...$/.test('\v\f\u{0085}')
 true
