@@ -140,7 +140,7 @@ true
   - /s 플래그가 없는 모든 정규 표현식에서의 온점
   - /m 플래그를 사용한 경우, ^
 
--  ECMAScript 에서의 line terminators 들
+- ECMAScript 에서의 line terminators 들
   - U+000A LINE FEED (LF) (\n)
   - U+000D CARRIAGE RETURN (CR) (\r)
   - U+2028 LINE SEPARATOR
